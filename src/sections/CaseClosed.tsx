@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Heart } from 'lucide-react';
+import { Download, Heart } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -156,10 +156,19 @@ const CaseClosed = () => {
       <div className="flex flex-col items-center gap-4 mt-4">
         {/* Evidence tag */}
         <div className="flex items-center gap-2 text-xs font-typewriter text-gray-500">
-          <span>CASE FILE: PORTFOLIO-2024</span>
+          <span>CASE FILE: PORTFOLIO-2026</span>
           <span className="text-detective-red">|</span>
           <span>STATUS: COMPLETE</span>
         </div>
+
+        <a
+          href={`${import.meta.env.BASE_URL}Profile.pdf`}
+          download
+          className="inline-flex items-center gap-2 border border-detective-red/40 px-4 py-2 text-xs font-mono uppercase text-detective-red-glow hover:bg-detective-red/10 transition-colors"
+        >
+          <Download className="w-4 h-4" />
+          Download Profile
+        </a>
 
         {/* Made with love */}
         <div className="flex items-center gap-2 text-sm text-gray-600">
@@ -170,7 +179,7 @@ const CaseClosed = () => {
 
         {/* Copyright */}
         <div className="text-xs text-gray-500 mt-4">
-          © {new Date().getFullYear()} Digital Problem Investigator. All rights reserved.
+          © {new Date().getFullYear()} Timotius Kristafael Harjanto. All rights reserved.
         </div>
       </div>
 

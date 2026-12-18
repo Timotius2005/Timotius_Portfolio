@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Calendar, Building2, ShieldCheck, Brain, Cloud, Sparkles } from 'lucide-react';
+import { Calendar, Building2, ShieldCheck, Brain, Cloud, Sparkles, KeyRound } from 'lucide-react';
 import {
   SiCisco,
   SiTensorflow,
@@ -22,6 +22,9 @@ interface Certification {
   description: string;
   category: Category;
   icon: React.ReactNode;
+  credentialId?: string;
+  expires?: string;
+  skills?: string[];
 }
 
 const categoryColor: Record<Category, string> = {
@@ -37,110 +40,175 @@ const ICON_SIZE = 'w-8 h-8';
 
 const certifications: Certification[] = [
   {
-    id: '1',
-    title: 'CCNA: Introduction to Networks',
-    issuer: 'Cisco',
-    date: 'Sep 2024',
-    description: 'Foundations of networking - addressing, routing, and switching concepts.',
-    category: 'security',
-    icon: <SiCisco className={ICON_SIZE} />,
+    id: 'elevate-fabric-genai',
+    title: 'Belajar Penerapan Data Science dengan Microsoft Fabric dan Membangun Aplikasi Gen AI dengan Microsoft Azure',
+    issuer: 'Microsoft Elevate',
+    date: 'Jun 2026',
+    description: '',
+    category: 'cloud',
+    icon: <Cloud className={ICON_SIZE} />,
+    credentialId: 'elevate/certificate/2026/PREJJFHBIR',
   },
   {
-    id: '2',
+    id: 'standard-chartered-cybersecurity',
     title: 'Cybersecurity Training',
     issuer: 'Standard Chartered',
     date: 'Jul 2026',
-    description: 'Applied cybersecurity and networking fundamentals from an industry engagement.',
+    description: '',
     category: 'security',
     icon: <ShieldCheck className={ICON_SIZE} />,
+    skills: ['Cybersecurity', 'Networking'],
   },
   {
-    id: '3',
-    title: 'Membangun Sistem Machine Learning',
+    id: 'dicoding-frontend',
+    title: 'Belajar Fundamental Front-End Web Development',
     issuer: 'Dicoding Indonesia',
     date: 'Jun 2026',
-    description: 'Building end-to-end ML systems, from pipeline design to deployment.',
-    category: 'ai',
-    icon: <Brain className={ICON_SIZE} />,
+    description: '',
+    category: 'frontend',
+    icon: <SiReact className={ICON_SIZE} />,
+    credentialId: 'MEPJOG7QWZ3V',
+    expires: 'Jun 2029',
   },
   {
-    id: '4',
-    title: 'Membangun Aplikasi Gen AI dengan Microsoft Azure',
-    issuer: 'Dicoding Indonesia',
-    date: 'Mar 2026',
-    description: 'Building generative AI applications on the Microsoft Azure platform.',
-    category: 'ai',
-    icon: <Cloud className={ICON_SIZE} />,
-  },
-  {
-    id: '5',
-    title: 'Data Science dengan Microsoft Fabric & Gen AI Azure',
-    issuer: 'Microsoft Elevate',
-    date: 'Jun 2026',
-    description: 'Applied data science with Microsoft Fabric and generative AI on Azure.',
-    category: 'cloud',
-    icon: <Cloud className={ICON_SIZE} />,
-  },
-  {
-    id: '6',
+    id: 'datacamp-llm',
     title: 'Large Language Models (LLMs) Concepts',
     issuer: 'DataCamp',
     date: 'Feb 2026',
-    description: 'Core concepts behind large language models and their applications.',
+    description: '',
     category: 'ai',
     icon: <Brain className={ICON_SIZE} />,
+    credentialId: '90316961fb1fe1f6c7e7f60951e884d0769ea554',
   },
   {
-    id: '7',
+    id: 'datacamp-genai',
     title: 'Generative AI Concepts',
     issuer: 'DataCamp',
     date: 'Feb 2026',
-    description: 'Foundations of generative AI models and use cases.',
+    description: '',
+    category: 'ai',
+    icon: <Sparkles className={ICON_SIZE} />,
+    credentialId: 'b8322ff7cecd6a2077f2816b90504893baafd582',
+  },
+  {
+    id: 'datacamp-keras',
+    title: 'Advanced Deep Learning with Keras',
+    issuer: 'DataCamp',
+    date: 'Jun 2024',
+    description: '',
+    category: 'ai',
+    icon: <SiTensorflow className={ICON_SIZE} />,
+    credentialId: '3d54d265c51c98a0757b474e78c61c5d3872a320',
+  },
+  {
+    id: 'datacamp-etl',
+    title: 'ETL and ELT in Python',
+    issuer: 'DataCamp',
+    date: 'Nov 2024',
+    description: '',
+    category: 'data',
+    icon: <SiPython className={ICON_SIZE} />,
+    credentialId: '0e50608c4bc5446b37d168d5e79b5a0f1249d701',
+  },
+  {
+    id: 'dicoding-fabric',
+    title: 'Belajar Penerapan Data Science dengan Microsoft Fabric',
+    issuer: 'Dicoding Indonesia',
+    date: 'Mar 2026',
+    description: '',
+    category: 'data',
+    icon: <Cloud className={ICON_SIZE} />,
+    credentialId: '07Z67805JPQR',
+    expires: 'Mar 2029',
+  },
+  {
+    id: 'dicoding-aws',
+    title: 'Belajar Dasar Cloud dan Gen AI di AWS',
+    issuer: 'Dicoding Indonesia',
+    date: 'Apr 2026',
+    description: '',
+    category: 'cloud',
+    icon: <FaAws className={ICON_SIZE} />,
+    credentialId: 'JMZVOEVQ3XN9',
+    expires: 'Apr 2029',
+  },
+  {
+    id: 'dicoding-ml-systems',
+    title: 'Membangun Sistem Machine Learning',
+    issuer: 'Dicoding Indonesia',
+    date: 'Jun 2026',
+    description: '',
+    category: 'ai',
+    icon: <Brain className={ICON_SIZE} />,
+    credentialId: '6RPN7JDE8X2M',
+    expires: 'Jun 2029',
+  },
+  {
+    id: 'dicoding-deep-learning',
+    title: 'Belajar Fundamental Deep Learning',
+    issuer: 'Dicoding Indonesia',
+    date: 'May 2026',
+    description: '',
+    category: 'ai',
+    icon: <Brain className={ICON_SIZE} />,
+    credentialId: '72ZDJR09VZYW',
+    expires: 'May 2029',
+  },
+  {
+    id: 'dicoding-azure-genai',
+    title: 'Membangun Aplikasi Gen AI dengan Microsoft Azure',
+    issuer: 'Dicoding Indonesia',
+    date: 'Mar 2026',
+    description: '',
+    category: 'ai',
+    icon: <Cloud className={ICON_SIZE} />,
+    credentialId: 'QLZ99R72MZ5D',
+    expires: 'Mar 2029',
+  },
+  {
+    id: 'dicoding-data-processing',
+    title: 'Belajar Fundamental Pemrosesan Data',
+    issuer: 'Dicoding Indonesia',
+    date: 'May 2026',
+    description: '',
+    category: 'data',
+    icon: <SiPython className={ICON_SIZE} />,
+    credentialId: '07Z67724WPQR',
+    expires: 'May 2029',
+  },
+  {
+    id: 'datacamp-ai-fundamentals',
+    title: 'AI Fundamentals',
+    issuer: 'DataCamp',
+    date: 'Feb 2026',
+    description: '',
     category: 'ai',
     icon: <Sparkles className={ICON_SIZE} />,
   },
   {
-    id: '8',
-    title: 'Advanced Deep Learning with Keras',
-    issuer: 'DataCamp',
-    date: 'Jun 2024',
-    description: 'Building advanced neural network architectures with Keras.',
-    category: 'ai',
-    icon: <SiTensorflow className={ICON_SIZE} />,
-  },
-  {
-    id: '9',
-    title: 'Belajar Fundamental Deep Learning',
-    issuer: 'Dicoding Indonesia',
+    id: 'ibm-project-management',
+    title: 'Project Management Fundamentals',
+    issuer: 'IBM',
     date: 'May 2026',
-    description: 'Fundamentals of neural networks and deep learning workflows.',
-    category: 'ai',
-    icon: <Brain className={ICON_SIZE} />,
+    description: '',
+    category: 'backend',
+    icon: <Building2 className={ICON_SIZE} />,
   },
   {
-    id: '10',
-    title: 'Belajar Dasar Cloud dan Gen AI di AWS',
-    issuer: 'Dicoding Indonesia',
-    date: 'Apr 2026',
-    description: 'Cloud computing and generative AI fundamentals on AWS.',
-    category: 'cloud',
-    icon: <FaAws className={ICON_SIZE} />,
+    id: 'cisco-ccna',
+    title: 'CCNA: Introduction to Networks',
+    issuer: 'Cisco',
+    date: 'Sep 2024',
+    description: '',
+    category: 'security',
+    icon: <SiCisco className={ICON_SIZE} />,
   },
   {
-    id: '11',
-    title: 'Belajar Fundamental Front-End Web Development',
-    issuer: 'Dicoding Indonesia',
-    date: 'Jun 2026',
-    description: 'Core HTML, CSS, and JavaScript for building web interfaces.',
-    category: 'frontend',
-    icon: <SiReact className={ICON_SIZE} />,
-  },
-  {
-    id: '12',
-    title: 'ETL and ELT in Python',
-    issuer: 'DataCamp',
-    date: 'Nov 2024',
-    description: 'Building data extraction, transformation, and loading pipelines in Python.',
+    id: 'kmteti-data-science',
+    title: 'Pelatihan Data Science',
+    issuer: 'KMTETI FT UGM',
+    date: 'Sep 2023',
+    description: '',
     category: 'data',
     icon: <SiPython className={ICON_SIZE} />,
   },
@@ -293,10 +361,33 @@ const CertificationsSection = () => {
                 <Calendar className="w-4 h-4" />
                 <span>{selected.date}</span>
               </div>
+              {selected.expires && (
+                <div className="flex items-center gap-2 text-sm text-gray-400">
+                  <Calendar className="w-4 h-4" />
+                  <span>Expires {selected.expires}</span>
+                </div>
+              )}
             </div>
-            <p className="font-mono text-sm text-gray-400 leading-relaxed">
-              {selected.description}
-            </p>
+            {selected.description && (
+              <p className="font-mono text-sm text-gray-400 leading-relaxed">
+                {selected.description}
+              </p>
+            )}
+            {selected.credentialId && (
+              <div className="mt-4 border-t border-white/10 pt-4">
+                <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-wider text-gray-500 mb-2">
+                  <KeyRound className="w-3.5 h-3.5" />
+                  Credential ID
+                </div>
+                <p className="font-mono text-xs text-gray-300 break-all">{selected.credentialId}</p>
+              </div>
+            )}
+            {selected.skills && (
+              <div className="mt-4 border-t border-white/10 pt-4">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-gray-500 mb-2">Skills</p>
+                <p className="font-mono text-xs text-gray-300">{selected.skills.join(' · ')}</p>
+              </div>
+            )}
           </div>
         </div>
       </div>

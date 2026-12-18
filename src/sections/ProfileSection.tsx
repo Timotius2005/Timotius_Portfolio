@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { User } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,15 +14,15 @@ const cliCommands: CLICommand[] = [
   {
     prompt: '$',
     command: 'whoami',
-    output: ['Timotius Kristafael Harjanto - Backend Developer | Cyber Security | Data Science'],
+    output: ['Timotius Kristafael Harjanto - Security Engineer | Backend | Data Science'],
   },
   {
     prompt: '$',
     command: 'cat summary.txt',
     output: [
-      'Web developer with a foundation in cybersecurity and software',
-      'development. Pursuing a degree at Universitas Gadjah Mada, focused on',
-      'building reliable, secure, data-driven systems.',
+      'Backend and web developer focused on secure systems, REST APIs,',
+      'and data-driven applications. Currently learning from real enterprise',
+      'security operations, machine learning, and data analytics work.',
     ],
   },
   {
@@ -178,15 +177,17 @@ const ProfileSection = () => {
                   <p className="font-mono text-gray-500 text-sm uppercase tracking-wide">Identity Unknown</p>
                 </div>
               ) : (
-                <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-detective-board to-detective-void">
-                  <div className="text-center">
-                    <div className="w-32 h-32 rounded-full bg-gradient-to-br from-detective-red to-detective-red-glow flex items-center justify-center mx-auto mb-4 shadow-glow">
-                      <User className="w-16 h-16 text-white" />
-                    </div>
+                <>
+                  <img
+                    src={`${import.meta.env.BASE_URL}WhatsApp-Profile.jpeg`}
+                    alt="Timotius Kristafael Harjanto"
+                    className="absolute inset-0 w-full h-full object-cover object-[center_22%]"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent px-6 pt-20 pb-8 text-center">
                     <p className="font-sans text-white text-lg font-bold uppercase">TIMOTIUS K.H.</p>
-                    <p className="font-mono text-detective-red-glow text-sm mt-1 uppercase tracking-wide">Backend Developer</p>
+                    <p className="font-mono text-white/80 text-sm mt-1 uppercase tracking-wide">Backend · Security · Data</p>
                   </div>
-                </div>
+                </>
               )}
 
               {/* Evidence stamp */}
@@ -200,7 +201,7 @@ const ProfileSection = () => {
             {/* Caption */}
             <div className="px-4 py-3 border-t border-detective-red/20 text-center">
               <p className="font-mono text-xs tracking-[0.15em] text-gray-300 uppercase">SUBJECT: TIMOTIUS K.H.</p>
-              <p className="font-mono text-[10px] text-gray-500 mt-1">CASE FILE: PORTFOLIO-2024</p>
+              <p className="font-mono text-[10px] text-gray-500 mt-1">CASE FILE: PORTFOLIO-2026</p>
             </div>
           </div>
 

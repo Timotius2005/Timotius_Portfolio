@@ -65,19 +65,19 @@ const DetectiveBoard = () => {
             <span className="h-px w-10 bg-gradient-to-l from-transparent to-detective-red" />
           </div>
           <h1
-            className="font-sans text-5xl md:text-7xl font-bold tracking-wide text-white uppercase"
+            className="mx-auto max-w-[350px] font-sans text-4xl sm:text-5xl md:text-7xl leading-[1.05] font-bold tracking-normal text-white uppercase md:max-w-none md:whitespace-nowrap"
             style={{ textShadow: '0 4px 30px rgba(0,0,0,0.9)' }}
           >
-            <span className="text-red-600">T</span>imotius{' '}
-            <span className="text-red-600">K</span>ristafael H
+            <span className="text-red-600">T</span>imotius<br className="md:hidden" />{' '}
+            <span className="text-red-600">K</span>ristafael Harjanto
           </h1>
           <div className="flex items-center justify-center gap-2 mt-6 mb-4">
             <span className="h-px w-20 bg-detective-red/60" />
             <span className="w-1.5 h-1.5 rotate-45 bg-detective-red" />
             <span className="h-px w-20 bg-detective-red/60" />
           </div>
-          <p className="font-mono text-sm md:text-base text-gray-300 tracking-[0.2em] uppercase">
-            Digital Problem Investigator
+          <p className="font-mono text-sm md:text-base text-gray-300 tracking-[0.15em] uppercase">
+            Backend · Security · Data
           </p>
         </div>
       </div>

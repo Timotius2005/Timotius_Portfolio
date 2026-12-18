@@ -3,6 +3,7 @@ import SystemStatsPanel from './SystemStatsPanel';
 
 interface IdleScanSceneProps {
   active: boolean;
+  onContinue: () => void;
 }
 
 interface Token {
@@ -84,7 +85,7 @@ function shuffled<T>(arr: T[]): T[] {
   return copy;
 }
 
-const IdleScanScene = ({ active }: IdleScanSceneProps) => {
+const IdleScanScene = ({ active, onContinue }: IdleScanSceneProps) => {
   const [lines, setLines] = useState<CodeLine[]>([]);
   const [typedLine, setTypedLine] = useState<CodeLine>([]);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -150,10 +151,16 @@ const IdleScanScene = ({ active }: IdleScanSceneProps) => {
 
       <SystemStatsPanel />
 
-      <div className="absolute bottom-12 left-0 w-full text-center">
-        <span className="blink-text font-bold" style={{ color: '#569cd6' }}>
-          PRESS ENTER TO SKIP
-        </span>
+      <div className="absolute bottom-12 left-0 w-full px-4 text-center">
+        <button
+          type="button"
+          onClick={onContinue}
+          className="blink-text font-bold border border-blue-400/40 px-4 py-2"
+          style={{ color: '#569cd6' }}
+        >
+          <span className="hidden md:inline">PRESS ENTER TO SKIP</span>
+          <span className="md:hidden">TAP TO CONTINUE</span>
+        </button>
       </div>
     </div>
   );

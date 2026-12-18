@@ -9,6 +9,7 @@ import Fog from './sections/Fog';
 import Fireflies from './sections/Fireflies';
 import DetectiveBoard from './sections/DetectiveBoard';
 import ProfileSection from './sections/ProfileSection';
+import ExperienceSection from './sections/ExperienceSection';
 import TechStackSection from './sections/TechStackSection';
 import ProjectSection from './sections/ProjectSection';
 import CertificationsSection from './sections/CertificationsSection';
@@ -21,6 +22,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const navItems = [
   { id: 'profile', label: 'PROFILE' },
+  { id: 'experience', label: 'EXPERIENCE' },
   { id: 'techstack', label: 'TECH STACK' },
   { id: 'projects', label: 'FIELD OPERATIONS' },
   { id: 'certifications', label: 'CERTIFICATIONS' },
@@ -209,6 +211,11 @@ function App() {
           {/* Profile Section */}
           <section className="min-h-screen relative" id="profile">
             <ProfileSection />
+          </section>
+
+          {/* Experience Section */}
+          <section className="min-h-screen relative" id="experience">
+            <ExperienceSection />
           </section>
 
           {/* Tech Stack Section */}

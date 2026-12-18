@@ -1,6 +1,9 @@
-import { useState, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import IdleScanScene from './IdleScanScene';
+
+const INTRO_TEXT = `DETECTIVE DATABASE v2.5
+ACCESS RESTRICTED`;
 
 const IDLE_TIMEOUT_MS = 15000;
 
@@ -29,14 +32,11 @@ const AccessTerminal = ({ onAccessGranted, isVisible }: AccessTerminalProps) => 
   const grantedRef = useRef<HTMLDivElement>(null);
   const flashRef = useRef<HTMLDivElement>(null);
 
-  const introText = `DETECTIVE DATABASE v2.5
-ACCESS RESTRICTED`;
-
   // Typewriter effect for intro
   useEffect(() => {
     if (!isVisible) return;
     
-    const lines = introText.split('\n');
+    const lines = INTRO_TEXT.split('\n');
     let currentLine = 0;
     let currentChar = 0;
 
@@ -70,23 +70,25 @@ ACCESS RESTRICTED`;
     return () => clearInterval(typeInterval);
   }, [isVisible]);
 
-  // Once the prompt is up, a single Enter press is the whole interaction -
-  // whether that's from the normal prompt or from the idle scan scene
+  const handleContinue = useCallback(() => {
+    if (accessGrantedMessage) return;
+    setAccessGrantedMessage(true);
+    setTimeout(() => {
+      onAccessGranted();
+    }, 1300);
+  }, [accessGrantedMessage, onAccessGranted]);
+
+  // Enter and touch both open the portfolio; this keeps the landing screen usable on mobile.
   useEffect(() => {
     if (!showInput || accessGrantedMessage) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Enter') {
-        setAccessGrantedMessage(true);
-        setTimeout(() => {
-          onAccessGranted();
-        }, 1300);
-      }
+      if (e.key === 'Enter') handleContinue();
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [showInput, accessGrantedMessage, onAccessGranted]);
+  }, [showInput, accessGrantedMessage, handleContinue]);
 
   // If nobody presses Enter for a while, drop into the idle "hack scan" scene
   useEffect(() => {
@@ -154,7 +156,14 @@ ACCESS RESTRICTED`;
       {/* Blinking prompt */}
       {showInput && !accessGrantedMessage && !idleSceneActive && (
         <div className="mt-6 text-center">
-          <span className="blink-text font-bold">PRESS ENTER TO CONTINUE</span>
+          <button
+            type="button"
+            onClick={handleContinue}
+            className="blink-text font-bold border border-detective-red/40 px-4 py-2 hover:bg-detective-red/10 transition-colors"
+          >
+            <span className="hidden md:inline">PRESS ENTER TO CONTINUE</span>
+            <span className="md:hidden">TAP TO CONTINUE</span>
+          </button>
         </div>
       )}
     </>
@@ -244,7 +253,7 @@ ACCESS RESTRICTED`;
       </div>
 
       {/* Idle "hack scan" scene, replaces the terminal after 15s of no input */}
-      <IdleScanScene active={idleSceneActive && !accessGrantedMessage} />
+      <IdleScanScene active={idleSceneActive && !accessGrantedMessage} onContinue={handleContinue} />
 
       {/* Access granted popup notification, centered over the whole screen */}
       {accessGrantedMessage && (
